@@ -11,8 +11,8 @@ const cookieParser = require("cookie-parser");
 const PORT = process.env.APP_PORT || 9090;
 
 // Routes
-const authRouter = require("./Routes/authRoute");
-const dashboardRouter = require("./Routes/dashboardRoute");
+// const authRouter = require("./Routes/authRoute");
+// const dashboardRouter = require("./Routes/dashboardRoute");
 
 // Middleware
 app.use(cors());
@@ -38,12 +38,12 @@ app.use(express.static(path.join(__dirname, "public")));
 app.use(express.static(path.join(__dirname, "views")));
 
 // Use Routes
-app.use("/", authRouter);
-app.use("/", dashboardRouter);
+// app.use("/", authRouter);
+// app.use("/", dashboardRouter);
 
-app.get("/", (req, res) => {
+app.get("/", async (req, res) => {
   return res.render("root.ejs", {
-    title: "Root",
+    title: "Root"
   });
 });
 
